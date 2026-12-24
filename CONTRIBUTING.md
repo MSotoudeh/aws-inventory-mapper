@@ -7,14 +7,14 @@ You need the AWS CLI and either Bash or PowerShell 5.1+. To try changes safely, 
 ## Checks before a pull request
 
 ```bash
-bash -n scripts/collect-aws-inventory.sh
+shellcheck scripts/*.sh
+python -m pip install -r tests/requirements.txt
+python -m pytest tests -n 4
 ```
 
-```powershell
-$e=$null;$t=$null;[void][System.Management.Automation.Language.Parser]::ParseFile("scripts/collect-aws-inventory.ps1",[ref]$t,[ref]$e); $e.Count   # must be 0
-```
+The tests need the AWS CLI v2 but no AWS account; see the [README](README.md#testing).
 
-Keep the Bash and PowerShell collectors in sync: a new resource type goes into both, with the same output file name. Scripts must stay read-only (`describe`, `list`, `get` calls only).
+Keep the Bash and PowerShell collectors in sync: a new resource type goes into both, with the same output file name, and into `FILES` in `tests/test_collectors.py`. The Bash script must keep working with Bash 3.2 (macOS), the PowerShell script with Windows PowerShell 5.1. If a call can return secrets, filter them out with `--query`, as for Lambda. Scripts must stay read-only (`describe`, `list`, `get` calls only).
 
 ## Branches and commits
 

@@ -19,3 +19,7 @@ credentials*
 .worktrees/
 .DS_Store
 Thumbs.db
+
+# Python test cache
+__pycache__/
+.pytest_cache/
